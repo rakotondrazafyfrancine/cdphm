@@ -20,6 +20,17 @@ class Login extends BaseLogin
             ->extraInputAttributes(['tabindex' => 1]);
     }
 
+    /** « Mot de passe oublié ? » est placé sous le bouton (voir le hook de la page de connexion). */
+    protected function getPasswordFormComponent(): Component
+    {
+        return parent::getPasswordFormComponent()->hint(null);
+    }
+
+    protected function getAuthenticateFormAction(): \Filament\Actions\Action
+    {
+        return parent::getAuthenticateFormAction()->label('Se connecter');
+    }
+
     protected function getCredentialsFromFormData(array $data): array
     {
         return [

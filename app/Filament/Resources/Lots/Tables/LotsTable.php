@@ -24,9 +24,10 @@ class LotsTable
         return $table
             // un lot sorti disparaît de ce tableau ; il reste dans l'historique du client et dans les rapports
             ->modifyQueryUsing(fn ($query) => $query->where('statut', '!=', 'sorti')->with(['client', 'tunnel', 'chambre']))
-            ->defaultSort('id', 'desc')
+            ->defaultSort('id', 'asc')
             ->columns([
-                TextColumn::make('numero')->label('N°')->sortable(query: fn ($query, $direction) => $query->orderBy('id', $direction)),
+                TextColumn::make('rang')->label('N°')->rowIndex(),
+                TextColumn::make('numero')->label('N° lot')->sortable(query: fn ($query, $direction) => $query->orderBy('id', $direction)),
                 TextColumn::make('client.nom')->label('Client')->searchable(),
                 TextColumn::make('espece')->label('Espèce')->searchable(),
                 TextColumn::make('type_infrastructure')->label('Infrastructure')->badge(),

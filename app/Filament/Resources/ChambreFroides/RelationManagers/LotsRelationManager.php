@@ -22,7 +22,7 @@ class LotsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->where('statut', '!=', 'sorti')->with('client')->latest('id'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->where('statut', '!=', 'sorti')->with('client')->oldest('id'))
             ->paginated(false)
             ->emptyStateHeading('Aucun lot dans cette chambre pour le moment.')
             ->emptyStateIcon('lucide-thermometer-snowflake')

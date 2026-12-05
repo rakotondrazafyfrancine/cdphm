@@ -25,7 +25,7 @@ class LotsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->where('statut', 'en_congelation')->with(['client', 'sortiesTunnel'])->latest('id'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->where('statut', 'en_congelation')->with(['client', 'sortiesTunnel'])->oldest('id'))
             ->paginated(false)
             ->poll('15s')
             ->emptyStateHeading('Aucun lot en congélation.')

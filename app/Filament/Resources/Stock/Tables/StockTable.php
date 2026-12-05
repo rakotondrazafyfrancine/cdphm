@@ -20,11 +20,12 @@ class StockTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->defaultSort('id', 'desc')
+            ->defaultSort('id', 'asc')
             ->searchPlaceholder('Rechercher un lot, client, produit...')
             ->emptyStateHeading('Aucun lot en stock.')
             ->emptyStateIcon('lucide-inbox')
             ->columns([
+                TextColumn::make('rang')->label('N°')->rowIndex(),
                 TextColumn::make('numero')->label('N° Lot')->weight('bold')->color('primary')
                     ->sortable(query: fn ($query, $direction) => $query->orderBy('id', $direction)),
                 TextColumn::make('client.nom')->label('Client')->searchable(),

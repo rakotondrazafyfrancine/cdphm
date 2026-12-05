@@ -76,6 +76,7 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn () => view('filament.hooks.entete-info'))
             ->renderHook(PanelsRenderHook::PAGE_START, fn () => view('filament.hooks.flash'))
             ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_START, fn () => view('filament.hooks.login-marque'))
+            ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_AFTER, fn () => view('filament.hooks.login-oubli'))
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.hooks.session-expiree'))
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.hooks.squelette-page'))
             ->renderHook(
