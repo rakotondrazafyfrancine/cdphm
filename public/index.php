@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Foundation\Application;
+// serveur local sur disque dur : le premier chargement peut dépasser 60 s, on évite la coupure
+@set_time_limit(300);
+
 use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));

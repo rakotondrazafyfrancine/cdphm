@@ -25,7 +25,6 @@ class StockTable
             ->emptyStateHeading('Aucun lot en stock.')
             ->emptyStateIcon('lucide-inbox')
             ->columns([
-                TextColumn::make('rang')->label('N°')->rowIndex(),
                 TextColumn::make('numero')->label('N° Lot')->weight('bold')->color('primary')
                     ->sortable(query: fn ($query, $direction) => $query->orderBy('id', $direction)),
                 TextColumn::make('client.nom')->label('Client')->searchable(),

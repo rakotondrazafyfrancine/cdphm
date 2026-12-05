@@ -26,8 +26,7 @@ class LotsTable
             ->modifyQueryUsing(fn ($query) => $query->where('statut', '!=', 'sorti')->with(['client', 'tunnel', 'chambre']))
             ->defaultSort('id', 'asc')
             ->columns([
-                TextColumn::make('rang')->label('N°')->rowIndex(),
-                TextColumn::make('numero')->label('N° lot')->sortable(query: fn ($query, $direction) => $query->orderBy('id', $direction)),
+                TextColumn::make('numero')->label('N°')->sortable(query: fn ($query, $direction) => $query->orderBy('id', $direction)),
                 TextColumn::make('client.nom')->label('Client')->searchable(),
                 TextColumn::make('espece')->label('Espèce')->searchable(),
                 TextColumn::make('type_infrastructure')->label('Infrastructure')->badge(),
