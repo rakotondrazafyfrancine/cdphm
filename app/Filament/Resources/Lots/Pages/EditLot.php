@@ -30,14 +30,24 @@ class EditLot extends EditRecord
         $record->chambre_id = $data['chambre_id'] ?? null;
         $record->statut = $record->chambre_id ? 'en_stock' : 'en_congelation';
 
+        // le lot garde le tarif de son entrée ; le tarif du jour ne s'applique que si son emplacement ou son produit change de catégorie
+        $etaitChambre = (bool) $record->getOriginal('chambre_id');
+        $memeCategorie = $etaitChambre === (bool) $record->chambre_id
+            && Lot::estCrustace($record->getOriginal('espece')) === Lot::estCrustace($record->espece)
+            && $record->tarif_applique !== null;
+
         if ($record->tunnel_id) {
-            $record->tarif_applique = Lot::tarifTunnel();
-            $record->montant_tunnel = $nouveauPoids * $record->tarif_applique;
+            if (! $memeCategorie) {
+                $record->tarif_applique = Lot::tarifTunnel();
+            }
+            $record->montant_tunnel = $nouveauPoids * (float) $record->tarif_applique;
         }
 
         if ($record->chambre_id) {
             $record->date_entree_chambre ??= now();
-            $record->tarif_applique = Lot::tarifChambre($record->espece);
+            if (! $memeCategorie) {
+                $record->tarif_applique = Lot::tarifChambre($record->espece);
+            }
             // Les sorties partielles déjà faites sont conservées : on ajuste le reste par l'écart de poids.
             $restant = $record->poids_restant ?? $ancienPoids;
             $record->poids_restant = max(0, $restant + ($nouveauPoids - $ancienPoids));

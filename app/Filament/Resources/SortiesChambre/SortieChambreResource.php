@@ -27,7 +27,7 @@ class SortieChambreResource extends Resource
 
     protected static ?int $navigationSort = 8;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Opérations';
+    protected static string|\UnitEnum|null $navigationGroup = 'Caisse';
 
     protected static ?string $slug = 'factures-chambre';
 

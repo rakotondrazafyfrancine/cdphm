@@ -38,9 +38,11 @@ class RapportMouvementsChart extends ChartWidget
             $debut = $fin->copy()->subMonths(23);
         }
 
+        $avecAnnee = $debut->diffInMonths($fin) > 11;
         $labels = $entrees = $sorties = [];
         for ($m = $debut->copy(); $m->lte($fin); $m->addMonth()) {
-            $labels[] = $m->translatedFormat('M y');
+            // l'année n'est utile que si la période dépasse 12 mois (sinon deux mois porteraient le même nom)
+            $labels[] = $m->translatedFormat($avecAnnee ? 'M y' : 'M');
             $entrees[] = $parMoisEntrees[$m->format('Y-m')] ?? 0.0;
             $sorties[] = $parMoisSorties[$m->format('Y-m')] ?? 0.0;
         }

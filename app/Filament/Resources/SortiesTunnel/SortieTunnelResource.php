@@ -27,7 +27,7 @@ class SortieTunnelResource extends Resource
 
     protected static ?int $navigationSort = 9;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Opérations';
+    protected static string|\UnitEnum|null $navigationGroup = 'Caisse';
 
     protected static ?string $slug = 'factures-tunnel';
 

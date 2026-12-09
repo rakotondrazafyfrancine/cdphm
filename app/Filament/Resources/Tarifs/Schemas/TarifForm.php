@@ -21,7 +21,7 @@ class TarifForm
     {
         return [
                 Section::make('Modifier le tarif')
-                    ->description('Le nouveau montant s\'applique tout de suite aux lots en cours et aux prochaines factures.')
+                    ->description('Le nouveau tarif s\'applique aux nouvelles entrées. Les lots déjà enregistrés gardent le tarif de leur entrée.')
                     ->icon('lucide-hand-coins')
                     ->schema([
                         Text::make(fn ($record) => $record?->libelle)->weight('bold')->size('lg'),

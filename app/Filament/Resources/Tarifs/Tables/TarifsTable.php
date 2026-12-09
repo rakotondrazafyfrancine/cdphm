@@ -33,7 +33,7 @@ class TarifsTable
                     ->modalWidth('md')
                     ->schema(TarifForm::components())
                     ->fillForm(fn ($record) => ['montant' => $record->montant])
-                    ->successNotificationTitle('Tarif modifié et appliqué'),
+                    ->successNotificationTitle('Tarif modifié : il s’applique aux nouvelles entrées'),
             ]);
     }
 }
