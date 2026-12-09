@@ -44,7 +44,7 @@ class StockResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return StockTable::configure($table);
+        return StockTable::configure($table)->poll('20s');
     }
 
     public static function getPages(): array

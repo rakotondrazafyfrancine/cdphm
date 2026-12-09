@@ -34,7 +34,8 @@ class LotResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return LotsTable::configure($table)->poll(null);
+        // la liste se met à jour toute seule : une nouvelle entrée apparaît en haut, un lot sorti disparaît
+        return LotsTable::configure($table)->poll('20s');
     }
 
     public static function getPages(): array
