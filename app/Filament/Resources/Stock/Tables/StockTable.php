@@ -20,7 +20,7 @@ class StockTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->defaultSort('id', 'asc')
+            ->defaultSort('date_entree_chambre', 'desc')
             ->searchPlaceholder('Rechercher un lot, client, produit...')
             ->emptyStateHeading('Aucun lot en stock.')
             ->emptyStateIcon('lucide-inbox')
@@ -45,7 +45,7 @@ class StockTable
                 TextColumn::make('sortie')->label('Sortie')->badge()
                     ->state(fn ($record) => match (true) {
                         $record->sortiesChambre->contains('statut', 'paye') => 'À confirmer',
-                        $record->sortiesChambre->contains('statut', 'en_attente_paiement') => 'Facture en attente',
+                        $record->sortiesChambre->contains('statut', 'en_attente_paiement') => 'En attente de paiement',
                         default => null,
                     })
                     ->color(fn (?string $state) => $state === 'À confirmer' ? 'success' : 'warning')
@@ -79,14 +79,22 @@ class StockTable
                     ->visible(fn ($record) => $record->sortiesChambre->contains('statut', 'paye'))
                     ->url(fn ($record) => route('sortiesChambre.confirmer', $record->sortiesChambre->firstWhere('statut', 'paye')->id), shouldOpenInNewTab: true),
 
+                Action::make('bonSortie')
+                    ->label('Voir le bon')
+                    ->icon('lucide-printer')
+                    ->color('warning')
+                    ->visible(fn ($record) => $record->sortiesChambre->contains(fn ($s) => in_array($s->statut, ['en_attente_paiement', 'paye'])))
+                    ->url(fn ($record) => route('sorties.bonGroupe', ['chambre' => $record->sortiesChambre->first(fn ($s) => in_array($s->statut, ['en_attente_paiement', 'paye']))?->id]), shouldOpenInNewTab: true),
+
                 Action::make('sortir')
-                    ->label('Sortir')
+                    ->label('Bon de sortie')
                     ->icon('lucide-package-open')
                     ->color('primary')
-                    ->visible(fn ($record) => ! $record->sortiesChambre->contains('statut', 'paye'))
-                    ->modalHeading(fn ($record) => 'Sortie du lot ' . $record->numero)
-                    ->modalDescription('Une facture est créée. La sortie physique se confirme après le paiement à la caisse.')
-                    ->modalSubmitActionLabel('Créer la facture')
+                    // pas de nouvelle sortie tant que la précédente n'est pas payée et confirmée
+                    ->visible(fn ($record) => ! $record->sortiesChambre->contains(fn ($s) => in_array($s->statut, ['en_attente_paiement', 'paye'])))
+                    ->modalHeading(fn ($record) => 'Bon de sortie du lot ' . $record->numero)
+                    ->modalDescription('Le bon de sortie est remis au client, qui le porte à la caisse. La sortie se confirme après le paiement.')
+                    ->modalSubmitActionLabel('Créer le bon de sortie')
                     ->modalWidth('md')
                     ->schema(fn ($record) => [
                         Text::make(fn () => $record->client?->nom . ' · ' . $record->espece . ' · ' . $record->chambre?->nom)->color('gray'),
@@ -109,7 +117,7 @@ class StockTable
                             return $jours . ' jour(s) x ' . number_format($tarif, 0, ',', ' ') . ' Ar/kg/jour : ' . number_format($montant, 0, ',', ' ') . ' Ar';
                         })->weight('bold')->color('primary'),
                     ])
-                    ->action(function ($record, array $data) {
+                    ->action(function ($record, array $data, $livewire) {
                         $disponible = (float) ($record->poids_restant ?? $record->poids_entree);
                         $poids = (float) $data['poids_sortie'];
 
@@ -119,12 +127,19 @@ class StockTable
                             return;
                         }
 
-                        $montant = Sorties::sortirChambre($record, $poids)->montant;
+                        if (Sorties::aUneSortieEnCours($record)) {
+                            Notification::make()->title('Une sortie de ce lot attend déjà le paiement')->warning()->send();
+
+                            return;
+                        }
+
+                        $sortie = Sorties::sortirChambre($record, $poids);
 
                         Notification::make()
-                            ->title('Facture créée pour ' . $record->numero)
-                            ->body(number_format($montant, 0, ',', ' ') . ' Ar à payer à la caisse.')
+                            ->title('Bon de sortie créé pour ' . $record->numero)
+                            ->body('En attente de paiement : ' . number_format($sortie->montant, 0, ',', ' ') . ' Ar à la caisse.')
                             ->success()->send();
+                        $livewire->js('window.open(' . json_encode(route('sorties.bonGroupe', ['chambre' => $sortie->id])) . ', "_blank")');
                     }),
             ]);
     }

@@ -82,9 +82,7 @@ class LotWebController extends Controller
         $client = Client::findOrFail($request->client_id);
         $espece = trim($request->espece);
 
-        $dernierLot     = Lot::orderBy('id', 'desc')->first();
-        $prochainNumero = $dernierLot ? $dernierLot->id + 1 : 1;
-        $numeroLot      = 'LOT-' . str_pad($prochainNumero, 4, '0', STR_PAD_LEFT);
+        $numeroLot = Lot::formaterNumero((int) Lot::max('id') + 1);
 
         $lot               = new Lot();
         $lot->client_id    = $client->id;

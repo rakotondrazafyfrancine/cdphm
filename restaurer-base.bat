@@ -22,5 +22,5 @@ if errorlevel 1 (
 )
 call php artisan cache:clear
 echo.
-echo Base remise a l'etat de reference (487 lots). Tu peux relancer lancer.bat.
+echo Base remise a l'etat de reference. Tu peux relancer lancer.bat.
 pause

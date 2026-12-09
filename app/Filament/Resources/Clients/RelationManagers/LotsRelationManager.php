@@ -19,7 +19,7 @@ class LotsRelationManager extends RelationManager
     {
         return $table
             ->modifyQueryUsing(fn ($query) => $query->with(['tunnel', 'chambre']))
-            ->defaultSort('id', 'asc')
+            ->defaultSort('created_at', 'desc')
             ->emptyStateHeading('Aucun lot pour ce client.')
             ->emptyStateIcon('lucide-package-search')
             ->columns([

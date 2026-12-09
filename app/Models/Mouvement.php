@@ -24,7 +24,7 @@ class Mouvement extends Model
 
     public function getNumeroAttribute(): string
     {
-        return 'LOT-' . str_pad((string) $this->lot_id, 4, '0', STR_PAD_LEFT);
+        return Lot::formaterNumero($this->lot_id);
     }
 
     /** @param  Builder|\Illuminate\Database\Eloquent\Builder  $lotsFiltres  lots retenus par les filtres de la page */

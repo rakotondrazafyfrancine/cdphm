@@ -42,7 +42,7 @@ class RapportMouvementsTable extends TableWidget
                     })
                     ->sortable(),
                 TextColumn::make('lot_id')->label('N° Lot')->weight('bold')->color('primary')
-                    ->formatStateUsing(fn ($state) => 'LOT-' . str_pad((string) $state, 4, '0', STR_PAD_LEFT))->sortable(),
+                    ->formatStateUsing(fn ($state) => \App\Models\Lot::formaterNumero($state))->sortable(),
                 TextColumn::make('client_nom')->label('Client')->searchable()->sortable(),
                 TextColumn::make('produit')->label('Produit')->searchable()->placeholder('-'),
                 TextColumn::make('poids')->label('Poids (kg)')->numeric(2)->weight('bold')->sortable()

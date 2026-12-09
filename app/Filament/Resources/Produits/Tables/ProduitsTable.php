@@ -15,7 +15,7 @@ class ProduitsTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->defaultSort('nom')
+            ->defaultSort('id', 'desc')
             ->paginated([10, 25, 50])
             ->emptyStateHeading('Aucun produit enregistré.')
             ->emptyStateIcon('lucide-shopping-basket')

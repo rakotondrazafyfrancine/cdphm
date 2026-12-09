@@ -50,7 +50,7 @@ class SortieTunnelResource extends Resource
                 TextColumn::make('montant')->label('Montant (Ar)')->numeric(0)->sortable(),
                 TextColumn::make('statut')->badge()
                     ->formatStateUsing(fn (?string $state) => match ($state) {
-                        'en_attente_paiement' => 'En attente',
+                        'en_attente_paiement' => 'En attente de paiement',
                         'paye' => 'Payée',
                         'sortie_effectuee' => 'Sortie effectuée',
                         default => $state,
@@ -65,7 +65,7 @@ class SortieTunnelResource extends Resource
             ])
             ->filters([
                 SelectFilter::make('statut')->options([
-                    'en_attente_paiement' => 'En attente',
+                    'en_attente_paiement' => 'En attente de paiement',
                     'paye' => 'Payée',
                     'sortie_effectuee' => 'Sortie effectuée',
                 ]),

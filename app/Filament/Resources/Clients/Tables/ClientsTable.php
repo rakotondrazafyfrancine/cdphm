@@ -17,7 +17,7 @@ class ClientsTable
     {
         return $table
             ->modifyQueryUsing(fn ($query) => $query->with(['produits', 'lots:id,client_id,espece']))
-            ->defaultSort('nom')
+            ->defaultSort('id', 'desc')
             ->recordUrl(fn ($record) => ClientResource::getUrl('view', ['record' => $record]))
             ->columns([
                 TextColumn::make('nom')->label('Nom')->weight('bold')->color('primary')->searchable()->sortable(),

@@ -75,7 +75,7 @@ class JournalResource extends Resource
         ];
 
         return $table
-            ->defaultSort('id', 'desc')
+            ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('created_at')->label('Date')->dateTime('d/m/Y H:i:s')->sortable(),
                 TextColumn::make('user_pseudo')->label('Utilisateur')->searchable()->placeholder('-'),

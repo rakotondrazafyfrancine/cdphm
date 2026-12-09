@@ -78,7 +78,7 @@ class UtilisateurResource extends Resource
             ->headerActions([
                 CreateAction::make()->label('Nouvel utilisateur')->icon('lucide-plus'),
             ])
-            ->defaultSort('id');
+            ->defaultSort('id', 'desc');
     }
 
     public static function getPages(): array

@@ -57,6 +57,11 @@ class Lot extends Model
         'date_sortie' => 'datetime',
     ];
 
+    public static function formaterNumero(int|string $id): string
+    {
+        return 'LOT-' . str_pad((string) (int) $id, 4, '0', STR_PAD_LEFT);
+    }
+
     protected static function booted(): void
     {
         // Un tunnel dont les 24 h sont écoulées et qui est vide redevient « en chargement » dès qu'un nouveau lot y entre.
@@ -401,7 +406,7 @@ class Lot extends Model
 
     public function getNumeroAttribute()
     {
-        return 'LOT-' . str_pad($this->id, 4, '0', STR_PAD_LEFT);
+        return self::formaterNumero($this->id);
     }
     public function sortiesChambre()
     {
